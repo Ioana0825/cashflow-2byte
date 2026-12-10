@@ -70,6 +70,8 @@ uvicorn app.main:app --reload
 
 The tables are created automatically on startup. Open http://localhost:8000/docs to try every endpoint (use the **Authorize** button with the token you get from login).
 
+**Demo data (optional).** To see the dashboard charts with some data, run `python seed_demo.py` in `backend/`. It creates the local test account `demo@example.com` / `Demo12345` with 6 months of sample incomes and expenses. Running it again resets that account's data; other accounts are not touched.
+
 **2. Frontend** (http://localhost:5173)
 
 Needs Node.js 20 or newer.
