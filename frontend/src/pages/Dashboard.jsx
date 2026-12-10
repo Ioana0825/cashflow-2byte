@@ -3,7 +3,8 @@
  * transactions.
  *
  * It loads three things from the API at the same time:
- *   GET /api/summary          -> total income, total expenses, balance
+ *   GET /api/summary          -> total income, total expenses, balance and
+ *                                the totals per category (donut chart)
  *   GET /api/summary/monthly  -> income + expenses per month (bar chart)
  *   GET /api/transactions     -> the list (we show the newest 5)
  *
@@ -15,6 +16,7 @@ import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 
 import { getMonthlySummary, getSummary, getTransactions } from '../api/transactions'
+import CategoryChart from '../components/CategoryChart'
 import { FormAlert } from '../components/FormFields'
 import IncomeExpensesChart from '../components/IncomeExpensesChart'
 import { AlertIcon, ArrowRightIcon, InboxIcon, PlusIcon } from '../components/Icons'
@@ -106,6 +108,10 @@ export default function Dashboard() {
           {/* The charts row (laid out by .charts-row in Charts.css) */}
           <div className="charts-row">
             <IncomeExpensesChart months={monthly} />
+            <CategoryChart
+              byCategory={summary.by_category}
+              totalExpenses={summary.total_expenses}
+            />
           </div>
 
           <section className="panel panel-section" aria-labelledby="recent-title">

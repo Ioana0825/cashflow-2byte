@@ -2,11 +2,11 @@
 
 /*
  * The row that holds the two charts: the bar chart is a bit wider
- * (1.4 parts) than the donut chart (1 part), like in the mockup.
+ * (1.2 parts) than the donut chart (1 part), like in the mockup.
  */
 .charts-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 1.1rem;
   margin-bottom: 1.6rem;
 }
@@ -85,8 +85,80 @@
   color: var(--text);
 }
 
-/* Tablet and phone: the charts go one under the other */
-@media (max-width: 1100px) {
+/* ---- Donut chart: the ring on the left, the list on the right */
+.category-chart {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.donut-box {
+  position: relative; /* so .donut-center can be placed on top of it */
+  flex: none;
+  width: 170px;
+  height: 170px;
+}
+
+/* The total in the middle of the ring */
+.donut-center {
+  position: absolute;
+  inset: 0; /* = top/right/bottom/left 0: covers the whole box */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none; /* let the mouse reach the slices underneath */
+}
+.donut-center .num {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.donut-center small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.category-list {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+/* Each row: dot | name | percent | amount */
+.category-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.category-list li:last-child {
+  border-bottom: none;
+}
+.category-name {
+  overflow: hidden;
+  text-overflow: ellipsis; /* very long names end with "…" */
+  white-space: nowrap;
+}
+.category-percent {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums; /* digits of equal width, so they line up */
+}
+.category-amount {
+  text-align: right;
+}
+
+/*
+ * Smaller laptops and tablets: the charts go one under the other
+ * (side by side there is not enough room for the category names)
+ */
+@media (max-width: 1280px) {
   .charts-row {
     grid-template-columns: 1fr;
   }
@@ -98,5 +170,15 @@
   }
   .chart-panel .panel-head {
     flex-wrap: wrap;
+  }
+  /* On a phone the list goes under the ring */
+  .category-chart {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .donut-box {
+    align-self: center;
+    width: 180px;
+    height: 180px;
   }
 }
