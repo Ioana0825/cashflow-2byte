@@ -26,3 +26,9 @@ export function deleteTransaction(id) {
 export function getSummary() {
   return request('/summary')
 }
+
+// [{ month: "2026-11", income, expenses, balance }, ...] oldest month first.
+// Only months that have at least one transaction are in the list.
+export function getMonthlySummary() {
+  return request('/summary/monthly')
+}

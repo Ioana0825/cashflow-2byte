@@ -1,9 +1,11 @@
 /*
- * Dashboard (feature F08): the totals and the most recent transactions.
+ * Dashboard (feature F08): the totals, the charts and the most recent
+ * transactions.
  *
- * It loads two things from the API at the same time:
- *   GET /api/summary        -> total income, total expenses, balance
- *   GET /api/transactions   -> the list (we show the newest 5)
+ * It loads three things from the API at the same time:
+ *   GET /api/summary          -> total income, total expenses, balance
+ *   GET /api/summary/monthly  -> income + expenses per month (bar chart)
+ *   GET /api/transactions     -> the list (we show the newest 5)
  *
  * Whenever a transaction is added, edited or deleted, AppLayout increases
  * `dataVersion`; because it's in the useEffect's dependency list, the data
@@ -12,8 +14,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 
-import { getSummary, getTransactions } from '../api/transactions'
+import { getMonthlySummary, getSummary, getTransactions } from '../api/transactions'
 import { FormAlert } from '../components/FormFields'
+import IncomeExpensesChart from '../components/IncomeExpensesChart'
 import { AlertIcon, ArrowRightIcon, InboxIcon, PlusIcon } from '../components/Icons'
 import SummaryCards from '../components/SummaryCards'
 import TransactionList from '../components/TransactionList'
@@ -35,6 +38,7 @@ export default function Dashboard() {
   const { openEditor, confirmDelete, dataVersion } = useOutletContext()
 
   const [summary, setSummary] = useState(null)
+  const [monthly, setMonthly] = useState([])
   const [recent, setRecent] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -44,11 +48,12 @@ export default function Dashboard() {
     let cancelled = false
     // (loading + error are reset by the "Try again" button before it bumps retry)
 
-    // Promise.all runs both requests in parallel and waits for both
-    Promise.all([getSummary(), getTransactions()])
-      .then(([summaryData, transactions]) => {
+    // Promise.all runs the three requests in parallel and waits for all of them
+    Promise.all([getSummary(), getMonthlySummary(), getTransactions()])
+      .then(([summaryData, monthlyData, transactions]) => {
         if (cancelled) return
         setSummary(summaryData)
+        setMonthly(monthlyData)
         setRecent(transactions.slice(0, RECENT_COUNT))
       })
       .catch((err) => !cancelled && setError(err.message))
@@ -97,6 +102,11 @@ export default function Dashboard() {
       {!loading && !error && summary && (
         <>
           <SummaryCards summary={summary} />
+
+          {/* The charts row (laid out by .charts-row in Charts.css) */}
+          <div className="charts-row">
+            <IncomeExpensesChart months={monthly} />
+          </div>
 
           <section className="panel panel-section" aria-labelledby="recent-title">
             <div className="panel-head">
