@@ -219,6 +219,7 @@ Designul urmărește o interfață elegantă, intuitivă și responsive. Paleta 
 - [Style Guide](docs/design/style-guide.md)
 - [UI Mockups](docs/design/mockups/README.md)
 - [UI Functional Specification](docs/design/ui-functional-specification.md)
+- [UI Testing Checklist](docs/design/ui-testing-checklist.md)
 
 **Design status:** Proposed Design
 
