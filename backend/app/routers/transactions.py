@@ -1,19 +1,6 @@
-"""
-Transaction routes (CRUD = Create, Read, Update, Delete).
+"""Transaction CRUD.
 
-    GET    /api/transactions         list my transactions (newest first, with filters)
-    GET    /api/transactions/{id}    one of my transactions
-    POST   /api/transactions         add a transaction          -> 201
-    PUT    /api/transactions/{id}    change a transaction
-    DELETE /api/transactions/{id}    delete a transaction       -> 204 (empty body)
-
-THE MOST IMPORTANT RULE HERE: a user can only see and change THEIR OWN
-transactions. That's why every route depends on get_current_user, and every
-database query filters on `Transaction.user_id == current_user.id`.
-
-If someone asks for a transaction that belongs to another user, we answer
-404 "not found" (not 403 "forbidden"), so they can't even find out that the
-id exists.
+Every query is scoped to current_user; another user's id answers 404, not 403.
 """
 
 from datetime import date
@@ -32,7 +19,7 @@ router = APIRouter(prefix="/api/transactions", tags=["transactions"])
 
 
 def get_own_transaction(transaction_id: int, user: User, db: Session) -> Transaction:
-    """Load a transaction by id, but only if it belongs to `user`; otherwise 404."""
+    """The user's transaction with this id, or 404."""
     transaction = (
         db.query(Transaction)
         .filter(Transaction.id == transaction_id, Transaction.user_id == user.id)
@@ -47,13 +34,9 @@ def get_own_transaction(transaction_id: int, user: User, db: Session) -> Transac
 
 @router.get("", response_model=list[TransactionOut])
 def list_transactions(
-    # All of these are optional "query parameters", e.g.
-    #   /api/transactions?type=expense&category=Food&from=2026-11-01&to=2026-11-30
     type: Optional[TransactionType] = None,
-    # Same limit as when a category is saved (see schemas.py)
     category: Optional[str] = Query(default=None, max_length=50),
-    # "from" is a reserved word in Python, so the variable is date_from and
-    # alias="from" keeps the nice name in the URL
+    # "from" is a Python keyword, hence the alias
     date_from: Optional[date] = Query(default=None, alias="from"),
     date_to: Optional[date] = Query(default=None, alias="to"),
     sort: Literal["newest", "oldest"] = "newest",
@@ -63,11 +46,10 @@ def list_transactions(
     """Transaction history of the logged-in user, in chronological order."""
     query = db.query(Transaction).filter(Transaction.user_id == current_user.id)
 
-    # Each filter is only added if the client sent it
     if type:
         query = query.filter(Transaction.type == type)
     if category:
-        # Compare in lowercase, so "food" also finds "Food"
+        # Case-insensitive match
         query = query.filter(
             func.lower(Transaction.category) == category.strip().lower()
         )
@@ -76,7 +58,7 @@ def list_transactions(
     if date_to:
         query = query.filter(Transaction.date <= date_to)
 
-    # Sort by date; for the same date, the one added later comes first (by id)
+    # Same date -> order by id
     if sort == "newest":
         query = query.order_by(Transaction.date.desc(), Transaction.id.desc())
     else:
@@ -91,7 +73,7 @@ def get_transaction(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """One transaction (used by the 'edit transaction' form)."""
+    """One transaction of the logged-in user."""
     return get_own_transaction(transaction_id, current_user, db)
 
 
@@ -102,9 +84,7 @@ def create_transaction(
     db: Session = Depends(get_db),
 ):
     """Add a new income or expense for the logged-in user."""
-    # **data.model_dump() unpacks the validated fields: type=..., amount=..., ...
-    # user_id comes from the TOKEN, never from the request body, so nobody
-    # can create transactions for someone else
+    # user_id always comes from the token, never from the body
     transaction = Transaction(**data.model_dump(), user_id=current_user.id)
     db.add(transaction)
     db.commit()
@@ -119,10 +99,9 @@ def update_transaction(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Replace all fields of an existing transaction (PUT = full update)."""
+    """Replace all fields of an existing transaction."""
     transaction = get_own_transaction(transaction_id, current_user, db)
 
-    # Copy every field from the request onto the database object
     for field, value in data.model_dump().items():
         setattr(transaction, field, value)
 
@@ -137,7 +116,7 @@ def delete_transaction(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Delete a transaction. 204 = success, with nothing in the response body."""
+    """Delete a transaction."""
     transaction = get_own_transaction(transaction_id, current_user, db)
     db.delete(transaction)
     db.commit()
