@@ -1,3 +1,4 @@
+
 CashFlow
 
 A simple budgeting web app where users can track their income and expenses.
@@ -133,7 +134,6 @@ Known limits (fine for a school project, to fix before a real launch):
 - `/docs` is public; turn it off on a public server.
 - On a real server, serve everything over HTTPS and add a Content-Security-Policy header.
 
-- 
 ---
 
 ## Feature Plan
@@ -212,17 +212,15 @@ The proposed visual identity follows a Luxury Minimalist Fintech style.
 
 Designul urmărește o interfață elegantă, intuitivă și responsive. Paleta și fonturile reprezintă o propunere de design.
 
-
 ![CashFlow UI Mockups](docs/design/mockups/cashflow-mockups.png)
 
 ### Design Documentation
 
 - [Style Guide](docs/design/style-guide.md)
 - [UI Mockups](docs/design/mockups/README.md)
+- [UI Functional Specification](docs/design/ui-functional-specification.md)
 
 **Design status:** Proposed Design
-
-
 
 ## Testing Plan
 
@@ -242,4 +240,3 @@ Designul urmărește o interfață elegantă, intuitivă și responsive. Paleta 
 CashFlow aims to provide a secure, intuitive and responsive personal finance management experience using React, Python FastAPI and PostgreSQL.
 
 Source: ASSIST – CashFlow Application Project Requirements.
-
