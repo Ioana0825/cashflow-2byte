@@ -1,7 +1,4 @@
-"""Pydantic schemas: validate the JSON that goes in and shape what comes out.
-
-...Create = request body, ...Out = response body.
-"""
+"""Request (...Create) and response (...Out) schemas."""
 
 from datetime import date, datetime
 from decimal import Decimal
@@ -12,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 TransactionType = Literal["income", "expense"]
 
 
-# ---------------------------------------------------------------- users / auth
+# --- users / auth
 
 
 class UserCreate(BaseModel):
@@ -58,7 +55,7 @@ class TokenOut(BaseModel):
     user: UserOut
 
 
-# ---------------------------------------------------------------- transactions
+# --- transactions
 
 
 class TransactionCreate(BaseModel):
@@ -108,7 +105,7 @@ class TransactionOut(BaseModel):
     updated_at: datetime
 
 
-# ---------------------------------------------------------------- summary
+# --- summary
 
 
 class CategoryTotal(BaseModel):

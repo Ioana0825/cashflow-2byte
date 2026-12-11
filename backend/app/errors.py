@@ -1,4 +1,4 @@
-"""Uniform error format for the whole API: {"error": "...", "field": "amount" | null}."""
+"""Uniform API errors: {"error": "...", "field": ...}."""
 
 import logging
 

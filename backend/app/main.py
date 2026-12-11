@@ -1,4 +1,4 @@
-"""CashFlow API entry point. Run from backend/: uvicorn app.main:app --reload"""
+"""CashFlow API entry point."""
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,7 +16,7 @@ app = FastAPI(title="CashFlow API")
 
 register_error_handlers(app)
 
-# Only needed if the frontend calls the API from another origin (dev uses the Vite proxy)
+# CORS: only for cross-origin calls (dev uses the Vite proxy)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,

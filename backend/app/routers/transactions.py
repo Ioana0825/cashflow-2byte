@@ -1,7 +1,4 @@
-"""Transaction CRUD.
-
-Every query is scoped to current_user; another user's id answers 404, not 403.
-"""
+"""Transaction CRUD, always scoped to the current user."""
 
 from datetime import date
 from typing import Literal, Optional

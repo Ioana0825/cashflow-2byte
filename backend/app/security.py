@@ -1,8 +1,4 @@
-"""Password hashing (bcrypt), JWT tokens and the current-user dependency.
-
-The token is read from the Authorization header (Postman, /docs)
-or from the httpOnly cookie (React app).
-"""
+"""Password hashing, JWT tokens and the current-user dependency."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -33,7 +29,7 @@ if len(JWT_SECRET) < 32:
     )
 
 
-# ---------------------------------------------------------------- passwords
+# --- passwords
 
 BCRYPT_MAX_BYTES = 72  # bcrypt ignores (v5: rejects) anything longer
 
@@ -50,11 +46,11 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return bcrypt.checkpw(password_bytes, hashed_password.encode("utf-8"))
 
 
-# Checked for unknown emails so login timing doesn't reveal which accounts exist
+# Used for unknown emails (constant-time login)
 DUMMY_PASSWORD_HASH = hash_password("not-a-real-password-just-for-timing")
 
 
-# ---------------------------------------------------------------- JWT tokens
+# --- JWT tokens
 
 
 def create_access_token(user_id: int) -> str:
@@ -76,7 +72,7 @@ def decode_access_token(token: str) -> int | None:
         return None
 
 
-# ---------------------------------------------------------------- login cookie
+# --- login cookie
 
 
 def set_auth_cookie(response: Response, token: str) -> None:
@@ -102,9 +98,9 @@ def clear_auth_cookie(response: Response) -> None:
     )
 
 
-# ---------------------------------------------------------------- current user
+# --- current user
 
-# auto_error=False: a missing header falls back to the cookie
+# No header -> fall back to the cookie
 bearer_scheme = HTTPBearer(auto_error=False)
 
 

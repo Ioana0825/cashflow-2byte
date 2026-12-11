@@ -1,7 +1,4 @@
-"""Login brute-force protection: too many failed logins -> 429 for a while.
-
-Counters are in memory (reset on restart).
-"""
+"""Login brute-force protection (in-memory counters)."""
 
 import time
 from collections import defaultdict, deque

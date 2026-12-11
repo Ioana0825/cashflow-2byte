@@ -1,8 +1,4 @@
-"""Fill a demo account with 6 months of sample transactions (local testing only).
-
-Run from backend/:  python seed_demo.py
-Login: demo@example.com / Demo12345. Each run resets only the demo account's data.
-"""
+"""Demo data for local testing: python seed_demo.py"""
 
 import random
 from datetime import date

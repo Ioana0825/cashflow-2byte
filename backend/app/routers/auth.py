@@ -1,7 +1,4 @@
-"""Auth routes: register, login, logout, me.
-
-The token is set as an httpOnly cookie and also returned in the body (for Postman).
-"""
+"""Auth routes: register, login, logout, me."""
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.orm import Session
@@ -62,7 +59,7 @@ def login(
 
     user = db.query(User).filter(User.email == data.email.lower()).first()
 
-    # Always run one bcrypt check so timing doesn't reveal unknown emails
+    # Constant-time: always one bcrypt check
     hashed = user.hashed_password if user else DUMMY_PASSWORD_HASH
     password_ok = verify_password(data.password, hashed)
 
