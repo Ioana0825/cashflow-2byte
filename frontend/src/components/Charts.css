@@ -1,9 +1,6 @@
 /* Styles for the two Dashboard charts (IncomeExpensesChart + CategoryChart) */
 
-/*
- * The row that holds the two charts: the bar chart is a bit wider
- * (1.2 parts) than the donut chart (1 part), like in the mockup.
- */
+/* Bar chart slightly wider than the donut */
 .charts-row {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -14,7 +11,7 @@
 .chart-panel {
   display: flex;
   flex-direction: column;
-  min-width: 0; /* lets the chart shrink inside the grid instead of overflowing */
+  min-width: 0; /* lets the chart shrink */
 }
 .chart-panel h2 {
   font-size: 1.3rem;
@@ -103,13 +100,13 @@
 /* The total in the middle of the ring */
 .donut-center {
   position: absolute;
-  inset: 0; /* = top/right/bottom/left 0: covers the whole box */
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  pointer-events: none; /* let the mouse reach the slices underneath */
+  pointer-events: none;
 }
 .donut-center .num {
   font-size: 1.2rem;
@@ -148,16 +145,13 @@
 }
 .category-percent {
   color: var(--text-muted);
-  font-variant-numeric: tabular-nums; /* digits of equal width, so they line up */
+  font-variant-numeric: tabular-nums;
 }
 .category-amount {
   text-align: right;
 }
 
-/*
- * Smaller laptops and tablets: the charts go one under the other
- * (side by side there is not enough room for the category names)
- */
+/* Tablets and small laptops: charts stacked */
 @media (max-width: 1280px) {
   .charts-row {
     grid-template-columns: 1fr;

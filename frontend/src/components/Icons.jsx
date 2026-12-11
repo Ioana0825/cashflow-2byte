@@ -1,16 +1,5 @@
-/*
- * All the icons of the app, drawn as small inline SVGs.
- *
- * Why not an icon library? We only need ~20 icons, and inline SVG means no
- * extra package and no requests to another website. Every icon uses
- * stroke="currentColor", so it takes the text colour of its parent (CSS
- * `color`) and can be resized with CSS width/height.
- *
- * aria-hidden="true": screen readers skip the icon itself. Buttons that only
- * show an icon get an aria-label instead (see TransactionList.jsx).
- */
+// Inline SVG icons: they take the parent's text colour (currentColor)
 
-// Shared wrapper so every icon has the same size grid and line style
 function Svg({ children, ...props }) {
   return (
     <svg

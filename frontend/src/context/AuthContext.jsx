@@ -1,15 +1,4 @@
-/*
- * AuthContext: remembers WHO is logged in and shares it with the whole app.
- *
- * React "context" is a way to give data to every component without passing
- * it down through props manually. Any component can write
- *     const { user, login, logout } = useAuth()
- *
- * States:
- *   checking = true   -> we're still asking the server (on page load)
- *   user = null       -> nobody is logged in
- *   user = {id, email, created_at} -> logged in
- */
+// Logged-in user shared with the whole app via useAuth()
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 import { fetchCurrentUser, loginUser, logoutUser, registerUser } from '../api/auth'
@@ -21,28 +10,24 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(true)
 
-  // On page load (or refresh) ask the server if our cookie is still valid.
-  // useEffect with [] runs once, after the first render.
+  // On load: is the cookie still valid?
   useEffect(() => {
-    let cancelled = false // ignore the answer if the component is gone
+    let cancelled = false
     fetchCurrentUser()
       .then((me) => !cancelled && setUser(me))
-      .catch(() => !cancelled && setUser(null)) // 401 = not logged in
+      .catch(() => !cancelled && setUser(null))
       .finally(() => !cancelled && setChecking(false))
     return () => {
       cancelled = true
     }
   }, [])
 
-  // If ANY request later answers 401 (e.g. the token expired after 60 min),
-  // forget the user. ProtectedRoute then redirects to /login.
+  // Any later 401 (e.g. expired token) logs the user out
   useEffect(() => {
     setUnauthorizedHandler(() => setUser(null))
     return () => setUnauthorizedHandler(null)
   }, [])
 
-  // useCallback keeps the same function between renders, so components that
-  // use them don't re-render for nothing
   const login = useCallback(async (email, password) => {
     const loggedIn = await loginUser(email, password)
     setUser(loggedIn)
@@ -57,9 +42,9 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try {
-      await logoutUser() // server deletes the cookie
+      await logoutUser()
     } finally {
-      // Even if the request failed (server down), forget the user locally
+      // Forget the user even if the server is down
       setUser(null)
     }
   }, [])
@@ -72,9 +57,6 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-// Small helper so components write useAuth() instead of useContext(AuthContext)
-// (The comment below silences a linter hint about mixing components and
-// helpers in one file; it only affects hot-reloading during development.)
 // oxlint-disable-next-line react/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)

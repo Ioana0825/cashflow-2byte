@@ -1,7 +1,4 @@
-/*
- * Layout with CSS Grid: on desktop two columns (sidebar | content).
- * On small screens the sidebar is hidden and the top/bottom bars appear.
- */
+/* Desktop: sidebar | content. Small screens: top + bottom bars instead */
 .app-shell {
   min-height: 100vh;
   display: grid;
@@ -10,7 +7,7 @@
 
 /* ------------------------------------------------------------ sidebar */
 .sidebar {
-  position: sticky; /* stays in place while the content scrolls */
+  position: sticky;
   top: 0;
   height: 100vh;
   display: flex;
@@ -97,7 +94,7 @@
 }
 .sidebar-email {
   flex: 1;
-  min-width: 0; /* lets the text shrink so the ellipsis below works */
+  min-width: 0; /* allows the ellipsis */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -136,7 +133,7 @@
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--line);
     background: rgba(12, 10, 8, 0.88);
-    /* blurs whatever scrolls underneath the bar */
+
     backdrop-filter: blur(10px);
   }
   .topbar-logout {
@@ -146,7 +143,7 @@
   }
 
   .app-main {
-    /* room at the bottom so the last item isn't hidden behind the nav bar */
+    /* room for the bottom nav */
     padding-bottom: calc(110px + env(safe-area-inset-bottom));
   }
 

@@ -1,19 +1,8 @@
-/*
- * CashFlow design system: the colours, fonts and basic elements (buttons,
- * inputs, cards) that every page shares.
- *
- * We use CSS "custom properties" (variables), written --name. They are
- * defined once in :root and used everywhere with var(--name). To change the
- * whole look (e.g. a different gold) you only edit them here.
- *
- * Look & feel (from our mockups): warm near-black background, thin gold
- * lines, gold buttons, and serif headings with a clean sans-serif for text.
- */
+/* CashFlow design system: tokens and shared elements (buttons, inputs, panels) */
 
 /* ------------------------------------------------------------ design tokens */
 :root {
-  /* Backgrounds, from darkest to lightest. Slightly warm (brownish) blacks
-     look richer next to gold than a pure #000 */
+  /* Backgrounds, darkest to lightest (warm blacks) */
   --bg: #0c0a08;
   --bg-raised: #13100d;
   --surface: #181410;
@@ -26,7 +15,7 @@
   --gold-deep: #a07a3a;
   --gold-gradient: linear-gradient(180deg, #ecd29a 0%, #d2a95f 55%, #b88c45 100%);
 
-  /* Hairlines: gold at low opacity, so borders glow faintly instead of grey */
+  /* Hairlines: faint gold */
   --line: rgba(212, 174, 106, 0.13);
   --line-strong: rgba(212, 174, 106, 0.32);
 
@@ -35,14 +24,13 @@
   --text-muted: #a89d8b;
   --text-faint: #716857;
 
-  /* Money colours: muted, so they fit the dark/gold theme */
+  /* Money colours */
   --income: #6cc495;
   --income-bg: rgba(108, 196, 149, 0.1);
   --expense: #e57d72;
   --expense-bg: rgba(229, 125, 114, 0.1);
 
-  /* Fonts (loaded in main.jsx). Fraunces = serif for headings and numbers,
-     Manrope = sans-serif for everything else */
+  /* Fraunces: headings and numbers; Manrope: body */
   --font-serif: 'Fraunces Variable', 'Georgia', serif;
   --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
 
@@ -59,7 +47,7 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box; /* width includes padding and border: easier maths */
+  box-sizing: border-box;
 }
 
 html,
@@ -89,7 +77,7 @@ h3 {
   line-height: 1.15;
   letter-spacing: -0.01em;
   margin: 0;
-  /* "opsz" = optical size: Fraunces draws big headings with finer details */
+  /* optical size */
   font-optical-sizing: auto;
 }
 
@@ -118,8 +106,7 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Money and other numbers: serif, and every digit the same width
-   ("tabular") so amounts line up in columns */
+/* Numbers: serif with equal-width digits */
 .num {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums lining-nums;
@@ -143,8 +130,7 @@ a:hover {
   white-space: nowrap;
 }
 
-/* Small uppercase label with wide letter spacing, like
-   "PERSONAL FINANCE MANAGER" in the mockups */
+/* Small spaced uppercase label */
 .eyebrow {
   font-size: 0.7rem;
   font-weight: 600;

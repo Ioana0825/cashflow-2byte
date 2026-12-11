@@ -1,14 +1,4 @@
-/*
- * The form to ADD a transaction (F04) or EDIT one (F05), shown in a Modal.
- *
- *   transaction = null      -> "New transaction", empty form, POST
- *   transaction = {...}     -> "Edit transaction", pre-filled form, PUT
- *
- * Fields: type (income/expense), amount, category, date, description.
- * The form is checked in the browser first (utils/validation.js); if the
- * server still refuses something, its message is shown under the field it
- * names (the backend answers {"error": "...", "field": "amount"}).
- */
+// Add (F04) or edit (F05) a transaction: transaction=null -> POST, otherwise PUT
 import { useState } from 'react'
 
 import { createTransaction, updateTransaction } from '../api/transactions'
@@ -21,7 +11,6 @@ import { AlertIcon, ArrowDownRightIcon, ArrowUpRightIcon } from './Icons'
 import Modal from './Modal'
 import './TransactionForm.css'
 
-// Initial values of the form fields
 function initialValues(transaction) {
   if (!transaction) {
     return { type: 'expense', amount: '', category: '', date: todayISO(), description: '' }
@@ -44,8 +33,7 @@ export default function TransactionForm({ transaction, onClose, onSaved }) {
   const [serverError, setServerError] = useState('')
   const [saving, setSaving] = useState(false)
 
-  // Categories for the chosen type. If we edit a transaction whose category
-  // isn't in our list (e.g. created in Postman), we still offer it.
+  // Keep a custom category (e.g. from Postman) selectable when editing
   const options = [...CATEGORIES[form.type]]
   if (form.category && !options.includes(form.category)) options.unshift(form.category)
 
@@ -58,7 +46,7 @@ export default function TransactionForm({ transaction, onClose, onSaved }) {
     setField(event.target.name, event.target.value)
   }
 
-  // Switching income <-> expense resets the category, because the lists differ
+  // Category lists differ per type, so reset it
   function chooseType(type) {
     if (type === form.type) return
     setForm((old) => ({ ...old, type, category: '' }))
@@ -73,7 +61,6 @@ export default function TransactionForm({ transaction, onClose, onSaved }) {
     setErrors(found)
     if (Object.keys(found).length > 0) return
 
-    // The shape the API expects. Amount is sent as a number with 2 decimals.
     const payload = {
       type: form.type,
       amount: Number(Number(form.amount).toFixed(2)),
@@ -94,7 +81,7 @@ export default function TransactionForm({ transaction, onClose, onSaved }) {
       onSaved()
     } catch (err) {
       if (err.field && err.field in form) {
-        // "amount: Input should be greater than 0" -> "Input should be greater than 0"
+        // Show the server error under its field, without the "field: " prefix
         setErrors({ [err.field]: err.message.replace(/^\w+: /, '') })
       } else {
         setServerError(err.message)
@@ -108,7 +95,6 @@ export default function TransactionForm({ transaction, onClose, onSaved }) {
       <form className="tx-form" onSubmit={handleSubmit} noValidate>
         <FormAlert icon={AlertIcon}>{serverError}</FormAlert>
 
-        {/* Type: two big toggle buttons instead of a dropdown */}
         <div className="field">
           <span className="field-label" id="type-label">
             Type
@@ -141,7 +127,7 @@ export default function TransactionForm({ transaction, onClose, onSaved }) {
             label="Amount"
             name="amount"
             type="number"
-            inputMode="decimal" // phones show a number keyboard with a dot
+            inputMode="decimal"
             min="0.01"
             step="0.01"
             placeholder="0.00"

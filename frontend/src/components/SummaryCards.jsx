@@ -1,13 +1,4 @@
-/*
- * The three cards at the top of the Dashboard (features F08 + F09):
- *   Current balance = total income − total expenses
- *   Total income
- *   Total expenses
- *
- * The numbers are calculated by the backend (GET /api/summary), with a SUM
- * in the database. The frontend only displays them, so there is one single
- * source of truth for the maths.
- */
+// Dashboard totals (F08, F09); the backend does the maths
 import { formatMoney } from '../utils/format'
 import GoldLines from './GoldLines'
 import { ArrowDownRightIcon, ArrowUpRightIcon, WalletIcon } from './Icons'
@@ -19,7 +10,6 @@ export default function SummaryCards({ summary }) {
 
   return (
     <section className="summary-cards" aria-label="Totals">
-      {/* Featured gold card */}
       <article className="summary-card balance">
         <GoldLines className="balance-lines" />
         <span className="summary-icon">
@@ -28,7 +18,6 @@ export default function SummaryCards({ summary }) {
         <div>
           <h2 className="summary-label">Current balance</h2>
           <p className={`summary-value num ${negative ? 'expense' : ''}`}>
-            {/* formatMoney(-50) already writes "-$50.00" */}
             {formatMoney(balance)}
           </p>
           <p className="summary-note">

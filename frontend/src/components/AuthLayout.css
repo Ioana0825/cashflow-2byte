@@ -4,11 +4,9 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  /* The gold lines stick out a bit; cut that part off. "clip" (not "hidden")
-     also makes sure the box can never be scrolled sideways, e.g. when the
-     browser scrolls to the auto-focused email input */
+  /* clip, not hidden: never scrollable sideways (autofocus) */
   overflow: clip;
-  /* A soft warm glow behind the card, on top of the dark background */
+  /* Warm glow behind the card */
   background:
     radial-gradient(ellipse 60% 50% at 50% 35%, rgba(212, 174, 106, 0.07), transparent 70%),
     var(--bg);
@@ -106,8 +104,7 @@
     inset 0 1px 0 rgba(255, 237, 200, 0.06);
 }
 
-/* ------------------------------------------------------------ card content
-   (used by Login.jsx and Register.jsx) */
+/* ------------------------------------------------------------ card content */
 .auth-head {
   text-align: center;
   display: flex;

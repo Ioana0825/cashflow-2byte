@@ -1,9 +1,7 @@
-/*
- * Calls to the /api/transactions and /api/summary endpoints.
- */
+// /api/transactions and /api/summary calls
 import { request } from './client'
 
-// All my transactions, newest first (the backend sorts them)
+// Newest first
 export function getTransactions() {
   return request('/transactions')
 }
@@ -14,7 +12,6 @@ export function createTransaction(data) {
 }
 
 export function updateTransaction(id, data) {
-  // encodeURIComponent makes sure the id can't change the URL in a weird way
   return request(`/transactions/${encodeURIComponent(id)}`, { method: 'PUT', body: data })
 }
 
@@ -27,8 +24,7 @@ export function getSummary() {
   return request('/summary')
 }
 
-// [{ month: "2026-11", income, expenses, balance }, ...] oldest month first.
-// Only months that have at least one transaction are in the list.
+// [{ month: "2026-11", income, expenses, balance }], oldest first, only months with data
 export function getMonthlySummary() {
   return request('/summary/monthly')
 }

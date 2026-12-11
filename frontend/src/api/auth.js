@@ -1,11 +1,7 @@
-/*
- * Calls to the /api/auth endpoints. Each function is a thin wrapper around
- * request() so the pages don't need to know URLs or HTTP methods.
- */
+// /api/auth calls
 import { request } from './client'
 
-// The backend answers {token, user}. We only keep `user`: the token is
-// already stored by the browser as an httpOnly cookie (see client.js).
+// The token lives in the httpOnly cookie, so only `user` is kept
 export async function registerUser(email, password) {
   const data = await request('/auth/register', {
     method: 'POST',
@@ -22,12 +18,12 @@ export async function loginUser(email, password) {
   return data.user
 }
 
-// Asks the server to delete the login cookie (JavaScript can't do it itself)
+// JS can't delete an httpOnly cookie, the server does
 export function logoutUser() {
   return request('/auth/logout', { method: 'POST' })
 }
 
-// Who is logged in? Used when the page loads. Throws ApiError(401) if nobody.
+// Throws ApiError(401) when logged out
 export function fetchCurrentUser() {
   return request('/auth/me')
 }

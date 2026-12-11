@@ -1,10 +1,4 @@
-/*
- * Transactions page (feature F07): the full history, newest first, grouped
- * by month, with Edit and Delete on every row.
- *
- * The order comes from the backend (GET /api/transactions sorts by date,
- * newest first), so the list is always chronological.
- */
+// Full history (F07), newest first, grouped by month
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 
@@ -24,7 +18,6 @@ export default function Transactions() {
 
   useEffect(() => {
     let cancelled = false
-    // (loading + error are reset by the "Try again" button before it bumps retry)
     getTransactions()
       .then((list) => !cancelled && setTransactions(list))
       .catch((err) => !cancelled && setError(err.message))

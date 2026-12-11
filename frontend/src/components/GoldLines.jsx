@@ -1,25 +1,11 @@
-/*
- * Decorative flowing gold lines, like the "silk" curves in our mockups.
- *
- * It's one SVG with a bundle of thin curves. Each curve is the same Bezier
- * path shifted a little, which creates the ribbon effect. The lines fade in
- * and out thanks to a gradient on the stroke.
- *
- * Purely decorative: aria-hidden hides it from screen readers, and
- * pointer-events: none (in CSS) lets clicks pass through it.
- */
-
+// Decorative ribbon of gold curves (one Bezier path, shifted per strand)
 import { useId } from 'react'
 
-// How many lines make up the ribbon
 const STRANDS = 14
 
 export default function GoldLines({ className = '', flip = false }) {
-  // Every copy needs its own gradient id. If two SVGs shared one id and the
-  // first was hidden (display: none, like the sidebar on phones), the
-  // second one would lose its gradient. useId() gives a unique id.
+  // Unique gradient id per copy (a hidden copy would break a shared one)
   const gradientId = `gold-fade-${useId().replace(/:/g, '')}`
-  // Array.from({length: 14}, (_, i) => i) gives [0, 1, 2, ... 13]
   const strands = Array.from({ length: STRANDS }, (_, i) => i)
 
   return (
@@ -28,7 +14,6 @@ export default function GoldLines({ className = '', flip = false }) {
       viewBox="0 0 600 400"
       preserveAspectRatio="none"
       aria-hidden="true"
-      // scale(-1, 1) mirrors the drawing horizontally
       style={flip ? { transform: 'scaleX(-1)' } : undefined}
     >
       <defs>
@@ -41,7 +26,6 @@ export default function GoldLines({ className = '', flip = false }) {
       {strands.map((i) => (
         <path
           key={i}
-          // Each strand starts and ends a bit lower and bends a bit more
           d={`M -20 ${330 - i * 4} C 160 ${360 - i * 9}, 260 ${120 + i * 6}, 620 ${40 + i * 7}`}
           fill="none"
           stroke={`url(#${gradientId})`}

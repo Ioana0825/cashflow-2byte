@@ -1,8 +1,4 @@
-/*
- * "Are you sure?" window before deleting a transaction (feature F06).
- * Deleting can't be undone, so we always ask first and show exactly which
- * transaction will be removed.
- */
+// Delete confirmation (F06)
 import { useState } from 'react'
 
 import { deleteTransaction } from '../api/transactions'
@@ -25,7 +21,6 @@ export default function DeleteDialog({ transaction, onClose, onDeleted }) {
       toast('Transaction deleted')
       onDeleted()
     } catch (err) {
-      // e.g. 404 "Transaction not found." if it was already deleted elsewhere
       setError(err.message)
       setDeleting(false)
     }

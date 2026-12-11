@@ -1,24 +1,12 @@
-/*
- * Colours used by the charts.
- *
- * Why not the CSS variables from index.css (var(--income) ...)? Recharts
- * writes the colours directly into SVG attributes like fill="..." and
- * stopColor="...", and not every browser understands var() there. So we copy
- * the same hex values here. If you change a colour in index.css, change it
- * here too.
- */
+// Hex copies of the index.css colours: Recharts SVG attributes can't use var(). Keep in sync.
 export const CHART_COLORS = {
-  income: '#6cc495', // same as --income
-  expense: '#e57d72', // same as --expense
-  grid: 'rgba(212, 174, 106, 0.12)', // thin gold lines, like --line
-  text: '#a89d8b', // same as --text-muted
+  income: '#6cc495', // --income
+  expense: '#e57d72', // --expense
+  grid: 'rgba(212, 174, 106, 0.12)', // --line
+  text: '#a89d8b', // --text-muted
 }
 
-/*
- * One colour per category slice in the donut chart: warm golds and browns
- * that match the theme, plus one red. The first category (the biggest)
- * gets the first colour, the second gets the second, and so on.
- */
+// Donut slices, biggest category first
 export const CATEGORY_COLORS = [
   '#d4ae6a', // gold
   '#ecd39f', // light gold

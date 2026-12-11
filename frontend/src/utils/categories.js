@@ -1,8 +1,4 @@
-/*
- * The categories offered in the "Category" dropdown, for each type.
- * The backend accepts any text (max 50 characters), so this list can be
- * changed freely without touching the server.
- */
+// Category dropdown options per type (the backend accepts any text)
 export const CATEGORIES = {
   expense: [
     'Food',

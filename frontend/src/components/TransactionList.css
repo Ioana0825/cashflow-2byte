@@ -1,7 +1,4 @@
-/*
- * Desktop: each .tx-row is a CSS Grid with 6 columns, so all rows line up
- * like a table. The column sizes are defined once here.
- */
+/* Desktop: every .tx-row is a 6-column grid, so rows line up like a table */
 .tx-list {
   --tx-columns: minmax(0, 1.6fr) minmax(0, 1fr) 120px 96px 150px 84px;
 }
@@ -135,8 +132,7 @@
   gap: 0.2rem;
 }
 
-/* Medium screens: drop the Category and Type columns (the badge colour and
-   the +/− sign still show them) */
+/* Medium screens: no Category and Type columns (badge and sign show them) */
 @media (max-width: 1150px) {
   .tx-list {
     --tx-columns: minmax(0, 1fr) 120px 140px 84px;
@@ -149,8 +145,7 @@
   }
 }
 
-/* Phones: one compact line per transaction
-   [badge + title + category·date | amount | edit delete] */
+/* Phones: one compact line per transaction */
 @media (max-width: 600px) {
   .tx-head,
   .tx-date {

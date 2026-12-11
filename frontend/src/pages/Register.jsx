@@ -1,10 +1,4 @@
-/*
- * Register page (feature F01).
- *
- * Same idea as Login: validate in the browser, send to the API, show the
- * server's message if it refuses (e.g. 409 "An account with this email
- * already exists."). After registering the user is logged in right away.
- */
+// Register page (F01); the new user is logged in right away
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -14,7 +8,7 @@ import { AlertIcon, ChartIcon, LockIcon, MailIcon, ShieldIcon, WalletIcon } from
 import { useAuth } from '../context/AuthContext'
 import { validateRegister } from '../utils/validation'
 
-// Left column (only on wide screens)
+// Left column, wide screens only
 function RegisterAside() {
   return (
     <>
@@ -67,7 +61,6 @@ export default function Register() {
       await register(form.email.trim(), form.password)
       navigate('/', { replace: true })
     } catch (err) {
-      // If the server says which field is wrong, show it under that field
       if (err.field === 'email' || err.field === 'password') {
         setErrors({ [err.field]: err.message.replace(/^\w+: /, '') })
       } else {

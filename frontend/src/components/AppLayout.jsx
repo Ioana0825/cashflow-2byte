@@ -1,20 +1,6 @@
-/*
- * The frame around every page you see after logging in.
- *
- *   Desktop (> 860px): a sidebar on the left with the logo, the menu, and the
- *                      user's email + "Log out" at the bottom.
- *   Phone / tablet:    a slim top bar (logo + log out) and a navigation bar
- *                      at the bottom with a big gold "+" in the middle,
- *                      where thumbs can reach it easily.
- *
- * The layout also owns the "add / edit transaction" window, because both the
- * Dashboard and the Transactions page need it (and the "+" button lives in
- * the layout). The same goes for the "delete?" confirmation window.
- * Pages reach both through React Router's "outlet context":
- *     const { openEditor, confirmDelete, dataVersion } = useOutletContext()
- * `dataVersion` goes up by 1 after every save or delete; pages use it as a
- * signal to load their data again, so totals are always up to date (F09).
- */
+// Logged-in shell: sidebar (desktop) or top + bottom bars (mobile).
+// Owns the add/edit and delete dialogs; pages get them via useOutletContext().
+// dataVersion bumps after every save/delete so pages reload their data.
 import { useCallback, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
@@ -39,7 +25,7 @@ export default function AppLayout() {
   const [editor, setEditor] = useState(null)
   const [dataVersion, setDataVersion] = useState(0)
 
-  // The transaction waiting for "are you sure?" before being deleted (or null)
+  // Transaction awaiting delete confirmation (or null)
   const [toDelete, setToDelete] = useState(null)
 
   const openEditor = useCallback((transaction = null) => setEditor({ transaction }), [])
@@ -62,7 +48,6 @@ export default function AppLayout() {
 
         <nav className="sidebar-nav" aria-label="Main">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-            // NavLink adds the class "active" when its page is open
             <NavLink key={to} to={to} end={end} className="sidebar-link">
               <Icon />
               {label}
@@ -80,7 +65,6 @@ export default function AppLayout() {
           <span className="avatar" aria-hidden="true">
             {user.email.charAt(0).toUpperCase()}
           </span>
-          {/* title shows the full email on hover if it's cut off */}
           <span className="sidebar-email" title={user.email}>
             {user.email}
           </span>
@@ -129,7 +113,6 @@ export default function AppLayout() {
         </NavLink>
       </nav>
 
-      {/* The add/edit window, only drawn while it's open */}
       {editor && (
         <TransactionForm
           transaction={editor.transaction}

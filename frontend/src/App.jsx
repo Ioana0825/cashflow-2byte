@@ -1,15 +1,4 @@
-/*
- * App: the list of pages (routes) and who may open them.
- *
- *   /login, /register      public (only when logged out)
- *   /, /transactions       private (only when logged in), inside AppLayout
- *   anything else          -> back to /
- *
- * React Router shows the page whose `path` matches the address bar. Routes
- * inside another route are "nested": the parent decides whether, and where,
- * the child is drawn (with <Outlet />). So for "/transactions":
- *     ProtectedRoute (logged in?) -> AppLayout (sidebar) -> Transactions
- */
+// Routes: /login and /register for guests, / and /transactions for logged-in users
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import AppLayout from './components/AppLayout'

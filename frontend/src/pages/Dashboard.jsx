@@ -1,17 +1,4 @@
-/*
- * Dashboard (feature F08): the totals, the charts and the most recent
- * transactions.
- *
- * It loads three things from the API at the same time:
- *   GET /api/summary          -> total income, total expenses, balance and
- *                                the totals per category (donut chart)
- *   GET /api/summary/monthly  -> income + expenses per month (bar chart)
- *   GET /api/transactions     -> the list (we show the newest 5)
- *
- * Whenever a transaction is added, edited or deleted, AppLayout increases
- * `dataVersion`; because it's in the useEffect's dependency list, the data
- * is loaded again and the totals update right away (F09).
- */
+// Dashboard (F08): totals, charts and recent transactions; reloads on dataVersion (F09)
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 
@@ -44,13 +31,10 @@ export default function Dashboard() {
   const [recent, setRecent] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [retry, setRetry] = useState(0) // bump to try loading again
+  const [retry, setRetry] = useState(0) // bump to reload
 
   useEffect(() => {
     let cancelled = false
-    // (loading + error are reset by the "Try again" button before it bumps retry)
-
-    // Promise.all runs the three requests in parallel and waits for all of them
     Promise.all([getSummary(), getMonthlySummary(), getTransactions()])
       .then(([summaryData, monthlyData, transactions]) => {
         if (cancelled) return
@@ -61,7 +45,7 @@ export default function Dashboard() {
       .catch((err) => !cancelled && setError(err.message))
       .finally(() => !cancelled && setLoading(false))
 
-    // If the page closes before the answer arrives, ignore the answer
+    // Ignore late answers after unmount
     return () => {
       cancelled = true
     }
@@ -105,7 +89,6 @@ export default function Dashboard() {
         <>
           <SummaryCards summary={summary} />
 
-          {/* The charts row (laid out by .charts-row in Charts.css) */}
           <div className="charts-row">
             <IncomeExpensesChart months={monthly} />
             <CategoryChart
