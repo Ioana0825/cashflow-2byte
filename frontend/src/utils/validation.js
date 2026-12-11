@@ -1,19 +1,10 @@
-/*
- * Form validation done in the browser.
- *
- * It gives the user instant feedback, without waiting for the server. But it
- * is NOT security: anyone can skip our JavaScript and call the API directly.
- * That's why the backend (backend/app/schemas.py) checks the same rules again.
- *
- * Each function returns an object { fieldName: "error message" }.
- * An empty object {} means "everything is fine".
- */
+// Client-side form checks for instant feedback; the backend re-checks everything.
+// Each validator returns { field: message }, {} when valid.
 
-// Simple email check: something@something.something, no spaces.
-// The backend does a stricter check.
+// Loose check; the backend is stricter
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function validateEmail(email) {
+function validateEmail(email) {
   if (!email.trim()) return 'Email is required.'
   if (!EMAIL_PATTERN.test(email.trim())) return 'Enter a valid email address.'
   return null
@@ -27,7 +18,7 @@ export function validateLogin({ email, password }) {
   return errors
 }
 
-// Same rules as the backend: 8-72 characters, at least one letter and one number
+// Same rules as the backend: 8-72 bytes, a letter and a number
 export function validateRegister({ email, password, confirmPassword }) {
   const errors = {}
   const emailError = validateEmail(email)
@@ -38,7 +29,7 @@ export function validateRegister({ email, password, confirmPassword }) {
   } else if (password.length < 8) {
     errors.password = 'Password must be at least 8 characters.'
   } else if (new TextEncoder().encode(password).length > 72) {
-    // TextEncoder counts BYTES, like bcrypt on the server does
+    // Bytes, like bcrypt
     errors.password = 'Password is too long.'
   } else if (!/[A-Za-zÀ-ɏ]/.test(password) || !/\d/.test(password)) {
     errors.password = 'Use at least one letter and one number.'
@@ -50,7 +41,7 @@ export function validateRegister({ email, password, confirmPassword }) {
   return errors
 }
 
-// Allowed by the database: up to 10 digits in total, 2 after the dot
+// Numeric(10, 2) in the database
 const MAX_AMOUNT = 99999999.99
 
 export function validateTransaction({ type, amount, category, date, description }) {
@@ -60,7 +51,6 @@ export function validateTransaction({ type, amount, category, date, description 
     errors.type = 'Choose income or expense.'
   }
 
-  // The input gives us text; Number('') is 0 and Number('abc') is NaN
   const value = Number(amount)
   if (amount === '' || amount === null) {
     errors.amount = 'Amount is required.'

@@ -1,19 +1,26 @@
-/*
- * Reusable form inputs with a label, an optional icon and an error message.
- *
- * Accessibility details (they also make the app nicer for everyone):
- *   - <label htmlFor=id> is linked to the input, so clicking the label
- *     focuses the input and screen readers read the label.
- *   - aria-invalid tells screen readers the value is wrong (and our CSS
- *     colours the border red).
- *   - aria-describedby links the input to its error message.
- */
+// Labelled inputs with optional icon, hint and accessible error message
 import { useId, useState } from 'react'
 
 import { EyeIcon, EyeOffIcon } from './Icons'
 
+// Error wins over hint; linked to the input via aria-describedby
+function FieldMessage({ id, error, hint }) {
+  if (error) {
+    return (
+      <p id={id} className="field-error" role="alert">
+        {error}
+      </p>
+    )
+  }
+  if (!hint) return null
+  return (
+    <p id={id} className="field-hint">
+      {hint}
+    </p>
+  )
+}
+
 export function TextField({ label, error, icon: Icon, hint, ...inputProps }) {
-  // useId() creates a unique id, e.g. ":r3:", so labels never clash
   const id = useId()
   const messageId = `${id}-msg`
 
@@ -32,25 +39,12 @@ export function TextField({ label, error, icon: Icon, hint, ...inputProps }) {
           {...inputProps}
         />
       </div>
-      {error ? (
-        <p id={messageId} className="field-error" role="alert">
-          {error}
-        </p>
-      ) : (
-        hint && (
-          <p id={messageId} className="field-hint">
-            {hint}
-          </p>
-        )
-      )}
+      <FieldMessage id={messageId} error={error} hint={hint} />
     </div>
   )
 }
 
-/*
- * Password input with an eye button to show/hide what you typed.
- * It simply switches the input between type="password" and type="text".
- */
+// Password input with a show/hide toggle
 export function PasswordField({ label, error, icon: Icon, hint, ...inputProps }) {
   const id = useId()
   const messageId = `${id}-msg`
@@ -73,7 +67,7 @@ export function PasswordField({ label, error, icon: Icon, hint, ...inputProps })
           {...inputProps}
         />
         <button
-          type="button" // "button", so clicking it doesn't submit the form
+          type="button"
           className="icon-btn input-action"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
@@ -82,22 +76,12 @@ export function PasswordField({ label, error, icon: Icon, hint, ...inputProps })
           {visible ? <EyeOffIcon /> : <EyeIcon />}
         </button>
       </div>
-      {error ? (
-        <p id={messageId} className="field-error" role="alert">
-          {error}
-        </p>
-      ) : (
-        hint && (
-          <p id={messageId} className="field-hint">
-            {hint}
-          </p>
-        )
-      )}
+      <FieldMessage id={messageId} error={error} hint={hint} />
     </div>
   )
 }
 
-// Red box with an icon, for errors that are not about one specific field
+// Form-level error box
 export function FormAlert({ children, icon: Icon }) {
   if (!children) return null
   return (
