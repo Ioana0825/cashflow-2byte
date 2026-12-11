@@ -212,6 +212,18 @@ The proposed visual identity follows a Luxury Minimalist Fintech style.
 
 Designul urmărește o interfață elegantă, intuitivă și responsive. Paleta și fonturile reprezintă o propunere de design.
 
+
+![CashFlow UI Mockups](docs/design/mockups/cashflow-mockups.png)
+
+### Design Documentation
+
+- [Style Guide](docs/design/style-guide.md)
+- [UI Mockups](docs/design/mockups/README.md)
+
+**Design status:** Proposed Design
+
+
+
 ## Testing Plan
 
 | Test Category | Description |
