@@ -2,6 +2,8 @@ CashFlow
 
 A simple budgeting web app where users can track their income and expenses.
 
+Progress checklist: see [ROADMAP.md](ROADMAP.md)
+
 Features
 
 - Register, log in and log out
